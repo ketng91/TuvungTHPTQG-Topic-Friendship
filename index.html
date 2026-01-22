@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Từ vựng Topic: Friendship- Lớp Anh thầy Kết</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #fff8f0;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+  }
+
+ header {
+  background-color: #ffd6ba;
+  padding: 15px 20px;
+  font-weight: bold;
+  color: #7a4e3e;
+  display: flex;
+  flex-wrap: wrap;       
+  align-items: center;
+  justify-content: space-between;  /* Left luôn bên trái, center căn giữa */
+  gap: 15px;
+}
+
+/* Left: icon + home text */
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;          /* không bị co lại */
+}
+
+.header-left a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 24px;
+  color: #7a4e3e;
+  text-decoration: none;
+}
+
+.header-left a i {
+  font-size: 28px;
+}
+
+/* Center title */
+header {
+  position: relative;
+}
+
+.header-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  font-size: 32px;
+  margin: 0;
+  white-space: nowrap;
+}
+/* ===== TOP SELECT ===== */
+.top-select {
+  display: flex;
+  justify-content: flex-start;
+  margin: 20px 40px;
+}
+
+select {
+  padding: 8px 14px;
+  font-size: 18px;
+  border-radius: 8px;
+  border: 2px solid #a0e7e5;
+  background-color: #e3fdfd;
+}
+
+
+
+/* MEDIA QUERY cho điện thoại */
+@media (max-width: 480px) {
+
+    .header-center {
+    flex-basis: 100%;
+    order: 2;
+    text-align: center;
+    position: static;
+    transform: none;
+    margin-top: 8px;
+  }
+
+  .header-left {
+    order: 1;
+  }
+}
+
+  header {
+    padding: 10px 15px;
+  }
+  .header-left a {
+    font-size: 18px;
+  }
+  .header-left a i {
+    font-size: 20px;
+  }
+  .header-center {
+    font-size: 22px;
+  }
+}
+
+
+  .top-select {
+    display: flex;
+    justify-content: flex-start;
+    margin: 20px 40px;
+  }
+
+  select {
+    padding: 8px 14px;
+    font-size: 18px;
+    border-radius: 8px;
+    border: 2px solid #a0e7e5;
+    background-color: #e3fdfd;
+  }
+
+  /* Word list */
+  .word-list {
+    width: 85%;
+    margin: 20px auto;
+    background-color: #E0FBE2;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: left;
+    font-size: 22px;
+  }
+
+.word-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-bottom: 1px dashed #ffb3ba;
+  transition: background-color .15s ease-in-out;
+}
+.word-row:last-child { border-bottom: none; }
+
+/* Hover đổi màu */
+.word-row:hover {
+  background-color: #fffacd; /* xanh nhạt dễ thấy */
+  cursor: pointer;
+}
+
+  /* Ôn tập */
+  .review-box {
+    margin: 40px auto;
+    width: 70%;
+    background-color: #ffe5ec;
+    padding: 25px;
+    font-weight: bold;
+    color: #607274;
+    font-size: 26px;
+    border-radius: 12px;
+    position: relative;
+  }
+  .review-buttons {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  gap: 15px;
+}
+.review-buttons button {
+  background-color: #a0e7e5;
+  border: none;
+  padding: 12px 20px;
+  font-size: 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.review-buttons button:hover {
+  background-color: #ffb3ba;
+}
+
+
+  /* Bài tập */
+  .exercise {
+    width: 80%;
+    margin: 0 auto 30px auto;
+    font-size: 22px;
+    text-align: left;
+  }
+
+  .exercise input {
+    width: 220px;
+    font-size: 20px;
+    padding: 5px;
+    margin-left: 10px;
+    border-radius: 6px;
+  }
+
+  .exercise button {
+    margin-left: 10px;
+    padding: 6px 12px;
+    font-size: 18px;
+    background-color: #a0e7e5;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+  }
+
+  .exercise button:hover {
+    background-color: #ffb3ba;
+  }
+
+  .result {
+    font-weight: bold;
+    color: #C5705D;
+    font-size: 20px;
+    margin-left: 10px;
+  }
+
+  footer {
+    font-size: 22px;
+    margin-top: 40px;
+    padding: 20px;
+    color: #7a4e3e;
+    background-color: #fff0e1;
+  }
+
+  .confetti {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    background: red;
+    opacity: .9;
+    animation: pop .9s ease-out forwards;
+  }
+  @keyframes pop {
+    0% { transform: translate(0,0) scale(1); opacity:1;}
+    50% {transform: translate(calc(var(--x)*.5),calc(var(--y)*.4)) scale(1.1);opacity:1;}
+    100% {transform: translate(var(--x),var(--y)) scale(.5);opacity:0;}
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-left">
+    <a href="https://ketng91.github.io/TuvungTHPTQ-homepage/">
+      <i class="fa-solid fa-house"></i> Lớp Anh thầy Kết
+    </a>
+  </div>
+  <div class="header-center">
+    Từ vựng Topic: Friendship
+  </div>
+</header>
+
+<!-- Bộ chọn -->
+<div class="top-select">
+  <select id="wordList">
+    <option value="1">Từ vựng Topic: Friendship</option>
+
+
+  </select>
+</div>
+
+
+
+<script>
+// Bắt sự kiện Enter cho tất cả các ô input trong bài tập
+document.addEventListener("DOMContentLoaded", function() {
+  const exerciseInputs = document.querySelectorAll(".exercise input");
+
+  exerciseInputs.forEach(input => {
+    input.addEventListener("keydown", function(e) {
+      if (e.key === "Enter") {      // Kiểm tra nếu nhấn Enter
+        e.preventDefault();          // Ngăn việc xuống dòng mặc định
+        const checkBtn = this.nextElementSibling; // giả định nút Check ngay sau input
+        if (checkBtn && checkBtn.tagName === "BUTTON") {
+          checkBtn.click();         // kích hoạt nút Check
+        }
+      }
+    });
+  });
+});
+</script>
+
+
+
+<!-- Danh sách từ vựng -->
+<div class="word-list" id="wordContainer"></div>
+
+<!-- Ôn tập -->
+<div class="review-box">
+<div id="progressCounter"
+     style="position:absolute; top:12px; right:18px;
+            font-size:18px; color:#7a4e3e;">
+  Đã biết 0 / 0
+</div>
+
+  <div id="vietWord">Chọn Bộ từ vựng để bắt đầu</div>
+    
+  <!-- Hiển thị đáp án -->
+<div id="answer" style="font-size:22px;color:#7a4e3e; margin-top:15px; text-align:center; min-height:40px;"></div>
+   
+  <!-- Nút bấm -->
+  <div class="review-buttons" style="margin-top:20px;">
+    <button onclick="know()">Đã biết</button>
+    <button onclick="dontKnow()">Chưa biết</button>
+    <button onclick="nextWord()">Tiếp theo</button>
+  </div>
+
+</div>
+
+<!-- Bài tập -->
+<div class="exercise" id="exercise"></div>
+
+<footer>Chúc mừng bạn đã hoàn thành bài học!</footer>
+<script>
+const selectEl = document.getElementById("wordList");
+
+function sortOptionsByNumber() {
+  const opts = Array.from(selectEl.options);
+
+  opts.sort((a, b) => {
+    return Number(a.value) - Number(b.value);
+  });
+
+  selectEl.innerHTML = "";
+  opts.forEach(o => selectEl.appendChild(o));
+}
+
+// sort ngay khi load
+sortOptionsByNumber();
+
+// sort lại khi mở dropdown
+selectEl.addEventListener("mousedown", sortOptionsByNumber);
+selectEl.addEventListener("touchstart", sortOptionsByNumber);
+</script>
+
+<script>
+/********** DATA **********/
+const data = {
+  1: [
+  { en: "close friend /kloʊs frɛnd/", vn: "bạn thân", tick: false },
+  { en: "bosom friend / soulmate /ˈbʊzəm frɛnd/ /ˈsoʊlˌmeɪt/", vn: "bạn tri kỷ", tick: false },
+  { en: "lifelong friend /ˈlaɪfˌlɔːŋ frɛnd/", vn: "bạn đời / bạn suốt đời", tick: false },
+  { en: "fair-weather friend /ˈfɛrˌwɛðər frɛnd/", vn: "bạn nửa mùa (chỉ ở bên khi thuận lợi)", tick: false },
+  { en: "acquaintance /əˈkweɪntəns/", vn: "người quen (không thân)", tick: false },
+  { en: "buddy / pal / mate /ˈbʌdi/ /pæl/ /meɪt/", vn: "bạn bè (thân mật, informal)", tick: false },
+  { en: "companion /kəmˈpænjən/", vn: "người đồng hành / bạn đồng hành", tick: false },
+  { en: "pen pal /pɛn pæl/", vn: "bạn qua thư", tick: false },
+  { en: "loyal /ˈlɔɪəl/", vn: "trung thành", tick: false },
+  { en: "trustworthy /ˈtrʌstˌwɜːrði/", vn: "đáng tin cậy", tick: false },
+  { en: "supportive /səˈpɔːrtɪv/", vn: "luôn ủng hộ / hay giúp đỡ", tick: false },
+  { en: "reliable /rɪˈlaɪəbəl/", vn: "đáng tin / có thể dựa dẫm", tick: false },
+  { en: "empathetic /ˌɛmpəˈθɛtɪk/", vn: "đồng cảm", tick: false },
+  { en: "outgoing /ˈaʊtˌɡoʊɪŋ/", vn: "hướng ngoại / cởi mở", tick: false },
+  { en: "sociable /ˈsoʊʃəbəl/", vn: "hòa đồng", tick: false },
+  { en: "thoughtful /ˈθɔːtfəl/", vn: "chu đáo / sâu sắc", tick: false },
+  { en: "make friends /meɪk frɛndz/", vn: "kết bạn", tick: false },
+  { en: "hit it off /hɪt ɪt ɔːf/", vn: "hợp nhau ngay từ đầu", tick: false },
+  { en: "get along well /ɡɛt əˈlɔːŋ wɛl/", vn: "hòa hợp / chơi thân với nhau", tick: false },
+  { en: "keep in touch /kip ɪn tʌtʃ/", vn: "giữ liên lạc", tick: false },
+  { en: "get back in touch /ɡɛt bæk ɪn tʌtʃ/", vn: "liên lạc lại (sau khi mất liên lạc)", tick: false },
+  { en: "drift apart /drɪft əˈpɑːrt/", vn: "xa cách dần (về tình cảm)", tick: false },
+  { en: "fall out /fɔːl aʊt/", vn: "cãi nhau dẫn đến nghỉ chơi", tick: false },
+  { en: "patch things up /pætʃ θɪŋz ʌp/", vn: "làm lành / giảng hòa", tick: false },
+  { en: "hang out /hæŋ aʊt/", vn: "đi chơi / tụ tập", tick: false },
+  { en: "catch up /kætʃ ʌp/", vn: "hàn huyên / cập nhật tin tức cho nhau", tick: false },
+  { en: "have a lot in common /hæv ə lɑːt ɪn ˈkɑːmən/", vn: "có nhiều điểm chung", tick: false },
+  { en: "enjoy each other's company /ɪnˈdʒɔɪ ˈitʃ ˌʌðərz ˈkʌmpəni/", vn: "thích dành thời gian ở bên nhau", tick: false },
+  { en: "confide in sb /kənˈfaɪd ɪn/", vn: "tâm sự / tin tưởng kể bí mật cho ai", tick: false },
+  { en: "lend an ear /lɛnd ən ɪr/", vn: "lắng nghe (khi ai đó gặp vấn đề)", tick: false },
+  { en: "cheer sb up /tʃɪr ʌp/", vn: "làm ai đó vui lên", tick: false },
+  { en: "betrayal /bɪˈtreɪəl/", vn: "sự phản bội", tick: false },
+  { en: "backstabbing /ˈbækˌstæbɪŋ/", vn: "sự đâm sau lưng", tick: false },
+  { en: "toxic friendship /ˈtɑːksɪk ˈfrɛndʃɪp/", vn: "tình bạn độc hại", tick: false },
+  { en: "one-sided friendship /wʌn ˈsaɪdəd ˈfrɛndʃɪp/", vn: "tình bạn một chiều", tick: false },
+  { en: "lose touch /luz tʌtʃ/", vn: "mất liên lạc", tick: false },
+  { en: "emotional fulfillment /ɪˈmoʊʃənəl fʊlˈfɪlmənt/", vn: "sự thỏa mãn về cảm xúc", tick: false },
+  { en: "unwavering support /ʌnˈweɪvərɪŋ səˈpɔːrt/", vn: "sự ủng hộ không lay chuyển", tick: false },
+  { en: "mutual trust /ˈmjutʃuəl trʌst/", vn: "sự tin tưởng lẫn nhau", tick: false },
+  { en: "genuine affection /ˈdʒɛnjuɪn əˈfɛkʃən/", vn: "tình cảm chân thành", tick: false },
+  { en: "emotional resilience /ɪˈmoʊʃənəl rɪˈzɪljəns/", vn: "khả năng phục hồi cảm xúc", tick: false },
+  { en: "inevitable /ɪˈnɛvɪtəbəl/", vn: "không thể tránh khỏi", tick: false },
+  { en: "rejection /rɪˈdʒɛkʃən/", vn: "sự từ chối / sự hắt hủi", tick: false },
+  { en: "resentment /rɪˈzɛntmənt/", vn: "sự oán hận / phẫn uất", tick: false },
+  { en: "foster /ˈfɔːstər/", vn: "nuôi dưỡng / thúc đẩy (mối quan hệ)", tick: false },
+  { en: "thought-provoking /ˈθɔːt prəˈvoʊkɪŋ/", vn: "đáng để suy ngẫm", tick: false },
+  { en: "spontaneous /spɑːnˈteɪniəs/", vn: "ngẫu hứng / tự phát", tick: false },
+  { en: "quality time /ˈkwɑːləti taɪm/", vn: "thời gian chất lượng (bên nhau)", tick: false },
+  { en: "cultivate /ˈkʌltəˌveɪt/", vn: "trau dồi / vun đắp", tick: false },
+  { en: "dedication /ˌdɛdəˈkeɪʃən/", vn: "sự tận hiến / cống hiến", tick: false },
+  { en: "emotional availability /ɪˈmoʊʃənəl əˌveɪləˈbɪləti/", vn: "sự sẵn sàng về mặt cảm xúc", tick: false },
+  { en: "consistent effort /kənˈsɪstənt ˈɛfərt/", vn: "nỗ lực bền bỉ", tick: false },
+  { en: "conflict resolution skills /ˈkɑːnflɪkt ˌrɛzəˈluːʃən skɪlz/", vn: "kỹ năng giải quyết xung đột", tick: false },
+  { en: "genuine companionship /ˈdʒɛnjuɪn kəmˈpænjənˌʃɪp/", vn: "sự đồng hành chân thành", tick: false },
+  { en: "unconditional /ˌʌnkənˈdɪʃənəl/", vn: "vô điều kiện", tick: false },
+  { en: "a shoulder to cry on /ə ˈʃoʊldər tə kraɪ ɑːn/", vn: "người để dựa vào để khóc / tâm sự", tick: false },
+  { en: "through thick and thin /θru θɪk ənd θɪn/", vn: "vượt qua mọi thăng trầm khó khăn", tick: false },
+  { en: "birds of a feather flock together", vn: "ngưu tầm ngưu, mã tầm mã", tick: false },
+  { en: "bestie forever (BFF) /ˈbɛsti fərˈɛvər/", vn: "bạn thân mãi mãi", tick: false },
+  { en: "click with sb /klɪk wɪð/", vn: "hợp gu / 'bắt sóng' với ai ngay lập tức", tick: false },
+  { en: "stick by sb /stɪk baɪ/", vn: "ở bên cạnh / bảo vệ ai đó", tick: false },
+  { en: "go the extra mile /ɡoʊ ðə ˈɛkstrə maɪl/", vn: "vượt lên trên cả mong đợi / cố gắng hết mình", tick: false },
+  { en: "have sb's back /hæv wʌnz bæk/", vn: "hỗ trợ / bảo vệ phía sau cho ai", tick: false }
+  ],
+
+};
+
+const exercises = {
+  1: [
+    {q:"The company launched a massive ________ to promote its new phone.", a:"advertising campaign"},
+    {q:"Most social media platforms rely heavily on ________ to operate.", a:"advertising revenue"},
+    {q:"Modern societies are often driven by a culture of ________.", a:"consumerism"},
+    {q:"Many online shoppers fall into the trap of ________ during big sales.", a:"impulse buying"},
+    {q:"Brands use ________ to create trust.", a:"celebrity endorsement"},
+    {q:"Athletes are paid large sums to ________ a product.", a:"endorse"}
+  ],
+  2: [
+    {q:"Famous athletes can boost sales through product ________.", a:"endorsement"},
+{q:"Companies must protect their ________ by maintaining consistent quality.", a:"brand equity"},
+{q:"A singer with strong ________ can attract millions of new customers.", a:"celebrity appeal"},
+{q:"Brands aim to build long-term ________ among returning customers.", a:"brand loyalty"},
+{q:"A poorly handled ________ may damage both the celebrity and the brand.", a:"celebrity scandal"},
+  ],
+
+
+
+
+
+};
+
+let currList = 1, listCopy=[], index=0;
+
+let totalWords = 0;
+let knownCount = 0;
+
+/********** LOAD LIST **********/
+function loadList(){
+  currList = document.getElementById("wordList").value;
+  listCopy = [...data[currList]];
+  totalWords = listCopy.length;
+  knownCount = 0;
+
+  updateCounter();
+  renderWords();
+  index=-1;
+  nextWord();
+  loadExercises();
+}
+
+function updateCounter(){
+  document.getElementById("progressCounter").innerText =
+    `Đã biết ${knownCount} / ${totalWords}`;
+}
+
+
+document.getElementById("wordList").onchange = loadList;
+loadList();
+
+/********** RENDER & SORT **********/
+function renderWords(){
+  const box=document.getElementById("wordContainer");
+  box.innerHTML="";
+
+  let sorted=[...data[currList]].sort((a,b)=>b.tick - a.tick);
+
+  sorted.forEach(item=>{
+    let realIndex = data[currList].indexOf(item);
+    box.innerHTML+=`
+      <div class="word-row">
+        <span>${item.en}: ${item.vn}</span>
+        <input type="checkbox" ${item.tick?"checked":""} onclick="toggleTick(${realIndex})">
+      </div>`;
+  });
+}
+
+/********** TICK UPDATE **********/
+function toggleTick(realIndex){
+  data[currList][realIndex].tick = !data[currList][realIndex].tick;
+  renderWords();
+}
+
+/********** REVIEW **********/
+function nextWord(){
+  document.getElementById("answer").innerHTML="";
+  if(listCopy.length===0){
+    document.getElementById("vietWord").innerHTML="🎉 Bạn đã học xong hết!";
+    return;
+  }
+  index=Math.floor(Math.random()*listCopy.length);
+  document.getElementById("vietWord").innerHTML=listCopy[index].vn;
+}
+
+function know(){
+  firework();
+  knownCount++;
+  listCopy.splice(index,1);
+  updateCounter();
+  nextWord();
+}
+
+function dontKnow(){
+  document.getElementById("answer").innerHTML=listCopy[index].en;
+}
+
+/********** EXERCISES **********/
+function loadExercises(){
+  const box=document.getElementById("exercise");
+  box.innerHTML="";
+  exercises[currList].forEach((item,i)=>{
+    box.innerHTML+=`
+    <div style="margin:10px 0;">
+      ${i+1}. ${item.q}
+      <input id="ex${i}">
+      <button onclick="checkEx(${i})">Check</button>
+      <span id="res${i}" class="result"></span>
+    </div>`;
+  });
+}
+
+function checkEx(i){
+  const user = document.getElementById("ex"+i).value.trim().toLowerCase();
+  const ans = exercises[currList][i].a.toLowerCase();
+  const box = document.getElementById("res"+i);
+
+  if(user === ans) {
+    box.innerHTML = "✔ Correct";
+    box.style.color = "#28a745"; // chữ Correct màu xanh lá
+    firework(); // gọi pháo hoa
+  } else {
+    box.innerHTML = "✘ " + exercises[currList][i].a;
+    box.style.color = "#D02752"; // chữ sai màu đỏ
+  }
+}
+
+/********** FIREWORK **********/
+function firework(){
+  for(let i=0;i<25;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.setProperty("--x",(Math.random()-.5)*600+"px");
+    c.style.setProperty("--y",(Math.random()-.5)*600+"px");
+    c.style.backgroundColor=`hsl(${Math.random()*360},90%,60%)`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),900);
+  }
+}
+</script>
+
+</body>
+</html>
